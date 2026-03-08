@@ -1,0 +1,704 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { format } from "date-fns";
+import {
+  MapPin,
+  Star,
+  Sparkles,
+  Users,
+  ChevronRight,
+  Clock,
+  Shield,
+  CreditCard,
+  Search,
+  CalendarDays,
+  Award,
+  BedDouble,
+} from "lucide-react";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
+import { DatePicker } from "@/components/ui/date-picker";
+import { GuestSelector } from "@/components/ui/guest-selector";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
+import {
+  amenityIcons,
+  amenityLabels,
+  bedIcons,
+  bedLabels,
+} from "@/lib/amenity-maps";
+import { formatPrice } from "@/lib/utils";
+import {
+  getHotel,
+  getRooms,
+  getReviews,
+  type HotelData,
+  type RoomTypeData,
+  type ReviewData,
+} from "@/lib/api";
+import {
+  HOTEL_FALLBACK,
+  ROOMS_FALLBACK,
+  REVIEWS_FALLBACK,
+} from "@/lib/hotel-data";
+
+const templateFont = "var(--font-playfair), 'Playfair Display', serif";
+
+export default function HomePage() {
+  const router = useRouter();
+  const [hotel, setHotel] = useState<HotelData>(HOTEL_FALLBACK);
+  const [roomTypes, setRoomTypes] = useState<RoomTypeData[]>(ROOMS_FALLBACK);
+  const [reviews, setReviews] = useState<ReviewData[]>(REVIEWS_FALLBACK);
+  const [checkInDate, setCheckInDate] = useState<Date | undefined>(undefined);
+  const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(undefined);
+  const [guestsNum, setGuestsNum] = useState(2);
+
+  // Fetch data from API
+  useEffect(() => {
+    getHotel()
+      .then(setHotel)
+      .catch(() => setHotel(HOTEL_FALLBACK));
+    getRooms()
+      .then(setRoomTypes)
+      .catch(() => setRoomTypes(ROOMS_FALLBACK));
+    getReviews(3)
+      .then((data) => setReviews(data.length > 0 ? data : REVIEWS_FALLBACK))
+      .catch(() => setReviews(REVIEWS_FALLBACK));
+  }, []);
+
+  const checkIn = checkInDate ? format(checkInDate, "yyyy-MM-dd") : "";
+  const checkOut = checkOutDate ? format(checkOutDate, "yyyy-MM-dd") : "";
+
+  const handleSearch = () => {
+    if (!checkIn || !checkOut) {
+      alert("Veuillez sélectionner les dates d'arrivée et de départ");
+      return;
+    }
+    const params = new URLSearchParams();
+    params.set("checkIn", checkIn);
+    params.set("checkOut", checkOut);
+    params.set("guests", guestsNum.toString());
+    router.push(`/rooms?${params.toString()}`);
+  };
+
+  const mapQuery = encodeURIComponent(
+    [
+      hotel.address?.street,
+      hotel.address?.city,
+      hotel.address?.region,
+      hotel.address?.country === "CM" ? "Cameroun" : hotel.address?.country,
+    ]
+      .filter(Boolean)
+      .join(", ")
+  );
+
+  const lowestPrice = roomTypes.length
+    ? Math.min(...roomTypes.map((r) => r.basePrice))
+    : null;
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation hotel={hotel} transparent />
+
+      <main>
+        {/* ============================================ */}
+        {/* HERO SECTION */}
+        {/* ============================================ */}
+        <section>
+          <div
+            className="relative overflow-hidden"
+            style={{ height: "75vh", minHeight: "500px", maxHeight: "700px" }}
+          >
+            {/* Cover image */}
+            <div className="absolute inset-0 bg-td" />
+            {hotel.coverImage && (
+              <img
+                src={hotel.coverImage}
+                alt={`${hotel.name} - Vue panoramique`}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            )}
+            {/* Overlays */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background: "linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.1) 70%, rgba(0,0,0,0.15) 100%)"
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: "linear-gradient(to right, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)"
+              }}
+            />
+
+            {/* Hero content */}
+            <div className="absolute inset-0 flex flex-col justify-end pb-32 md:pb-36 px-8 md:px-14 lg:px-20">
+              {/* Star rating */}
+              <div className="flex items-center gap-1.5 mb-5">
+                <div className="flex items-center gap-1 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 border border-white/20">
+                  {Array.from({ length: hotel.stars || 3 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="h-4 w-4 fill-amber-400 text-amber-400"
+                    />
+                  ))}
+                  <span className="text-white/80 text-xs ml-2 font-medium uppercase tracking-wider">
+                    Hôtel {hotel.stars || 3} étoiles
+                  </span>
+                </div>
+              </div>
+              <h1
+                className="text-5xl md:text-6xl lg:text-7xl italic font-bold text-white leading-[1.1] max-w-2xl drop-shadow-lg"
+                style={{ fontFamily: templateFont }}
+              >
+                {hotel.name}
+              </h1>
+              <div className="mt-6 flex items-center gap-3 text-white/70">
+                <MapPin className="h-5 w-5 text-white/50" />
+                <span className="text-lg font-light">
+                  {hotel.address?.city || "Limbé"}, {hotel.address?.country === "CM" ? "Cameroun" : hotel.address?.country}
+                </span>
+              </div>
+              <p className="mt-4 text-white/60 max-w-lg text-base md:text-lg leading-relaxed font-light">
+                Votre havre de paix en bord de mer. Vivez une expérience
+                tropicale d&apos;exception entre confort moderne et charme naturel.
+              </p>
+            </div>
+
+            {/* Bottom fade for search bar */}
+            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
+          </div>
+
+          {/* Floating Search Widget */}
+          <div className="relative -mt-12 mx-4 md:mx-12 lg:mx-24 z-10">
+            <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg border border-tp/5 p-2 md:p-3">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-0">
+                {/* Location */}
+                <div className="flex items-center gap-3 px-5 py-4 md:border-r border-tp/8">
+                  <MapPin className="h-5 w-5 text-tp/40 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-tp mb-0.5">
+                      Destination
+                    </p>
+                    <p className="text-sm text-tp/40 truncate">
+                      {hotel.address?.city || "Kribi"},{" "}
+                      {hotel.address?.country === "CM"
+                        ? "Cameroun"
+                        : hotel.address?.country}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Check In */}
+                <div className="flex items-center gap-3 px-5 py-4 md:border-r border-tp/8">
+                  <CalendarDays className="h-5 w-5 text-tp/40 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <label className="text-xs font-semibold text-tp mb-0.5 block">
+                      Arrivée
+                    </label>
+                    <DatePicker
+                      date={checkInDate}
+                      onSelect={setCheckInDate}
+                      minDate={new Date()}
+                      placeholder="Choisir date"
+                    />
+                  </div>
+                </div>
+
+                {/* Check Out */}
+                <div className="flex items-center gap-3 px-5 py-4 md:border-r border-tp/8">
+                  <CalendarDays className="h-5 w-5 text-tp/40 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <label className="text-xs font-semibold text-tp mb-0.5 block">
+                      Départ
+                    </label>
+                    <DatePicker
+                      date={checkOutDate}
+                      onSelect={setCheckOutDate}
+                      minDate={checkInDate || new Date()}
+                      placeholder="Choisir date"
+                    />
+                  </div>
+                </div>
+
+                {/* Guests + Search */}
+                <div className="flex items-center gap-3 px-5 py-4">
+                  <Users className="h-5 w-5 text-tp/40 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <label className="text-xs font-semibold text-tp mb-0.5 block">
+                      Voyageurs
+                    </label>
+                    <GuestSelector
+                      value={guestsNum}
+                      onChange={setGuestsNum}
+                      min={1}
+                      max={10}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSearch}
+                    className="h-11 w-11 bg-tp hover:bg-th rounded-xl flex items-center justify-center transition-all duration-300 shrink-0"
+                  >
+                    <Search className="h-4 w-4 text-white" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================ */}
+        {/* OFFRES EXCLUSIVES - Chambres */}
+        {/* ============================================ */}
+        <section className="pt-20 pb-20 px-4">
+          <div className="container mx-auto">
+            <div className="text-center mb-12">
+              <h2
+                className="text-3xl md:text-4xl italic text-tp mb-2"
+                style={{ fontFamily: templateFont }}
+              >
+                Nos chambres
+              </h2>
+              <p className="text-tp/40 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-light">
+                {hotel.description ||
+                  "21 chambres climatisées face à l'océan, entre confort moderne et charme tropical."}
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+              {roomTypes.slice(0, 3).map((roomType) => (
+                <div
+                  key={roomType.id}
+                  className="overflow-hidden rounded-2xl border-0 shadow-sm hover:shadow-xl transition-all duration-500 group bg-white"
+                >
+                  {/* Room Image */}
+                  <div className="aspect-[3/2] bg-gradient-to-br from-tl to-tp/30 flex items-center justify-center relative overflow-hidden">
+                    {(roomType.photoUrl || roomType.photos?.[0]) ? (
+                      <img
+                        src={roomType.photoUrl || roomType.photos[0]}
+                        alt={roomType.name}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    ) : (
+                      <BedDouble
+                        className="h-16 w-16"
+                        style={{ color: "var(--tp)", opacity: 0.15 }}
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-tp/0 group-hover:bg-tp/10 transition-all duration-500" />
+                  </div>
+
+                  {/* Room Content */}
+                  <div className="p-5">
+                    <div className="flex items-start justify-between mb-1">
+                      <h3 className="font-semibold text-tp">
+                        {roomType.name}
+                      </h3>
+                      <span className="text-lg font-bold text-tp">
+                        {formatPrice(roomType.basePrice, hotel.currency)}
+                      </span>
+                    </div>
+                    <p className="text-xs text-tp/40 mb-2 flex items-center gap-3">
+                      <span className="flex items-center gap-1">
+                        <Users className="h-3 w-3" /> {roomType.maxOccupancy}{" "}
+                        pers.
+                      </span>
+                      {roomType.size && <span>{roomType.size} m&sup2;</span>}
+                    </p>
+
+                    {/* Beds */}
+                    {roomType.beds?.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mb-2">
+                        {roomType.beds.map((bed, i) => {
+                          const Icon = bedIcons[bed.type] || BedDouble;
+                          return (
+                            <span
+                              key={i}
+                              className="inline-flex items-center gap-1 text-[10px] text-tp/50"
+                            >
+                              <Icon className="h-3 w-3" />
+                              {bed.count}x {bedLabels[bed.type] || bed.type}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Amenities */}
+                    {roomType.amenities?.length > 0 && (
+                      <div className="flex flex-wrap gap-1 mb-3">
+                        {roomType.amenities.slice(0, 4).map((amenity) => {
+                          const Icon = amenityIcons[amenity] || Sparkles;
+                          return (
+                            <span
+                              key={amenity}
+                              className="inline-flex items-center gap-1 text-[10px] bg-tl text-tp/60 px-2 py-1 rounded-md"
+                            >
+                              <Icon className="h-2.5 w-2.5" />
+                              {amenityLabels[amenity] || amenity}
+                            </span>
+                          );
+                        })}
+                        {roomType.amenities.length > 4 && (
+                          <span className="text-[10px] text-tp/30 px-1 py-1">
+                            +{roomType.amenities.length - 4}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    <Link
+                      href="/rooms"
+                      className="w-full bg-tp hover:bg-th rounded-xl h-10 text-sm font-medium transition-all duration-300 text-white flex items-center justify-center"
+                    >
+                      Réserver
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 text-center">
+              <Link
+                href="/rooms"
+                className="inline-flex items-center rounded-full border border-tp/15 text-tp hover:bg-tp hover:text-white text-sm px-8 h-11 transition-all duration-300"
+              >
+                Voir toutes les chambres
+                <ChevronRight className="ml-2 h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================ */}
+        {/* NOS SERVICES */}
+        {/* ============================================ */}
+        {hotel.amenities?.length > 0 && (
+          <section className="py-20 px-4 bg-gray-50">
+            <div className="container mx-auto">
+              <div className="text-center mb-12">
+                <h2
+                  className="text-3xl md:text-4xl italic text-tp mb-2"
+                  style={{ fontFamily: templateFont }}
+                >
+                  Découvrez nos services
+                </h2>
+                <p className="text-tp/40 text-sm">
+                  Des prestations de qualité pour votre confort
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                {hotel.amenities.map((amenity) => {
+                  const Icon = amenityIcons[amenity] || Sparkles;
+                  return (
+                    <div
+                      key={amenity}
+                      className="bg-white rounded-2xl p-6 text-center group hover:bg-tp transition-all duration-400 cursor-default shadow-sm border border-tp/5 hover:border-transparent hover:shadow-lg"
+                    >
+                      <div className="h-12 w-12 rounded-xl bg-tl group-hover:bg-white/10 flex items-center justify-center mx-auto mb-4 transition-all duration-400">
+                        <Icon className="h-6 w-6 text-tp group-hover:text-white transition-colors duration-400" />
+                      </div>
+                      <span className="text-sm font-medium text-tp group-hover:text-white transition-colors duration-400">
+                        {amenityLabels[amenity] || amenity}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ============================================ */}
+        {/* TEMOIGNAGES */}
+        {/* ============================================ */}
+        <section className="py-20 px-4">
+          <div className="container mx-auto">
+            <div className="text-center mb-12">
+              <h2
+                className="text-3xl md:text-4xl italic text-tp mb-2"
+                style={{ fontFamily: templateFont }}
+              >
+                Ce que disent nos clients
+              </h2>
+              <p className="text-tp/40 text-sm">Avis de nos visiteurs</p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {reviews.slice(0, 3).map((review, i) => (
+                <div
+                  key={i}
+                  className="rounded-2xl border-0 shadow-sm hover:shadow-lg transition-all duration-400 bg-white p-7 text-center"
+                >
+                  <div className="h-14 w-14 rounded-full bg-tp flex items-center justify-center text-white text-sm font-bold mx-auto mb-4">
+                    {review.guestName
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")}
+                  </div>
+                  <p className="text-tp/55 mb-4 leading-relaxed text-sm">
+                    &ldquo;{review.comment}&rdquo;
+                  </p>
+                  <div className="flex justify-center mb-3 gap-0.5">
+                    {Array.from({ length: 5 }).map((_, j) => (
+                      <Star
+                        key={j}
+                        className={`h-3.5 w-3.5 ${
+                          j < review.rating
+                            ? "fill-amber-400 text-amber-400"
+                            : "text-gray-200"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <p className="font-semibold text-tp text-sm">
+                    {review.guestName}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================ */}
+        {/* BANNIERE CTA */}
+        {/* ============================================ */}
+        <section className="py-6 px-4">
+          <div className="container mx-auto">
+            <div className="rounded-3xl px-8 md:px-16 py-14 text-center relative overflow-hidden bg-tp">
+              <img
+                src="/polygone.jpg"
+                alt="Kribi"
+                className="absolute inset-0 w-full h-full object-cover object-bottom"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: "linear-gradient(to right, rgba(44,24,16,0.75) 0%, rgba(92,58,33,0.8) 100%)"
+                }}
+              />
+              <div className="relative">
+                <p className="text-white/50 text-sm font-medium tracking-wider uppercase mb-3">
+                  Découvrez Kribi
+                </p>
+                <h2
+                  className="text-2xl md:text-3xl italic text-white mb-4"
+                  style={{ fontFamily: templateFont }}
+                >
+                  Offrez-vous un séjour inoubliable
+                  <br />
+                  face à l&apos;océan Atlantique
+                </h2>
+                <Link
+                  href="/rooms"
+                  className="mt-4 inline-flex items-center bg-white text-tp hover:bg-white/90 rounded-full h-12 px-10 font-semibold transition-all duration-300"
+                >
+                  Réserver maintenant
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================ */}
+        {/* FAQ */}
+        {/* ============================================ */}
+        <section className="py-20 px-4">
+          <div className="container mx-auto max-w-3xl">
+            <div className="text-center mb-12">
+              <h2
+                className="text-3xl md:text-4xl italic text-tp mb-2"
+                style={{ fontFamily: templateFont }}
+              >
+                Questions fréquentes
+              </h2>
+              <p className="text-tp/40 text-sm">
+                Tout ce que vous devez savoir
+              </p>
+            </div>
+
+            <Accordion className="space-y-3">
+              <AccordionItem
+                value="checkin"
+                className="bg-white border-0 rounded-xl px-6 shadow-sm"
+              >
+                <AccordionTrigger className="text-tp font-medium hover:no-underline hover:text-th transition-colors py-5">
+                  Quels sont les horaires de check-in et check-out ?
+                </AccordionTrigger>
+                <AccordionContent className="text-tp/50 font-light leading-relaxed pb-5">
+                  Le check-in est disponible à partir de{" "}
+                  {hotel.checkInTime || "08:00"} et le check-out doit être
+                  effectué avant {hotel.checkOutTime || "12:00"}. Un check-in
+                  anticipé ou un check-out tardif peut être arrangé sur demande.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem
+                value="payment"
+                className="bg-white border-0 rounded-xl px-6 shadow-sm"
+              >
+                <AccordionTrigger className="text-tp font-medium hover:no-underline hover:text-th transition-colors py-5">
+                  Quels modes de paiement acceptez-vous ?
+                </AccordionTrigger>
+                <AccordionContent className="text-tp/50 font-light leading-relaxed pb-5">
+                  Nous acceptons les paiements par carte bancaire (Mastercard,
+                  Visa, American Express), Mobile Money (MTN, Orange), PayPal,
+                  virement bancaire et espèces.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem
+                value="cancellation"
+                className="bg-white border-0 rounded-xl px-6 shadow-sm"
+              >
+                <AccordionTrigger className="text-tp font-medium hover:no-underline hover:text-th transition-colors py-5">
+                  Quelle est votre politique d&apos;annulation ?
+                </AccordionTrigger>
+                <AccordionContent className="text-tp/50 font-light leading-relaxed pb-5">
+                  L&apos;annulation est gratuite jusqu&apos;à{" "}
+                  {hotel.policies?.cancellationHours || 48} heures avant la date
+                  d&apos;arrivée. Au-delà, des frais peuvent s&apos;appliquer.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem
+                value="breakfast"
+                className="bg-white border-0 rounded-xl px-6 shadow-sm"
+              >
+                <AccordionTrigger className="text-tp font-medium hover:no-underline hover:text-th transition-colors py-5">
+                  Le petit-déjeuner est-il inclus ?
+                </AccordionTrigger>
+                <AccordionContent className="text-tp/50 font-light leading-relaxed pb-5">
+                  Oui, un petit-déjeuner continental est servi chaque matin de
+                  9h00 à 11h00 dans notre restaurant face à la mer.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem
+                value="lobe"
+                className="bg-white border-0 rounded-xl px-6 shadow-sm"
+              >
+                <AccordionTrigger className="text-tp font-medium hover:no-underline hover:text-th transition-colors py-5">
+                  Les Chutes de la Lobé sont-elles proches ?
+                </AccordionTrigger>
+                <AccordionContent className="text-tp/50 font-light leading-relaxed pb-5">
+                  Oui, les célèbres Chutes de la Lobé se trouvent à seulement 5
+                  km de l&apos;hôtel. Nous pouvons organiser une excursion en
+                  pirogue pour vous y emmener.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        </section>
+
+        {/* ============================================ */}
+        {/* LOCALISATION */}
+        {/* ============================================ */}
+        <section className="py-16 px-4 bg-gray-50">
+          <div className="container mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <h2
+                  className="text-3xl md:text-4xl italic text-tp mb-6"
+                  style={{ fontFamily: templateFont }}
+                >
+                  Comment nous trouver
+                </h2>
+                <div className="space-y-5">
+                  <div className="flex items-start gap-4">
+                    <div className="h-11 w-11 rounded-xl bg-tp/5 flex items-center justify-center shrink-0">
+                      <MapPin className="h-5 w-5 text-tp" />
+                    </div>
+                    <div className="text-tp/55 leading-relaxed">
+                      {hotel.address?.street && (
+                        <p>{hotel.address.street}</p>
+                      )}
+                      <p>
+                        {hotel.address?.city}, {hotel.address?.region}
+                      </p>
+                      <p>
+                        {hotel.address?.country === "CM"
+                          ? "Cameroun"
+                          : hotel.address?.country}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="h-11 w-11 rounded-xl bg-tp/5 flex items-center justify-center shrink-0">
+                      <Clock className="h-5 w-5 text-tp" />
+                    </div>
+                    <div className="text-tp/55">
+                      <span className="font-medium text-tp">Arrivée : </span>
+                      {hotel.checkInTime || "08:00"}
+                      <span className="mx-3 text-tp/20">&bull;</span>
+                      <span className="font-medium text-tp">Départ : </span>
+                      {hotel.checkOutTime || "12:00"}
+                    </div>
+                  </div>
+                </div>
+
+                <Link
+                  href="/contact"
+                  className="mt-8 inline-flex items-center rounded-full border border-tp/15 text-tp hover:bg-tp hover:text-white text-sm px-6 h-11 transition-all duration-300"
+                >
+                  Informations d&apos;accès
+                  <ChevronRight className="ml-2 h-4 w-4" />
+                </Link>
+              </div>
+
+              {/* Google Maps */}
+              <div className="rounded-2xl overflow-hidden aspect-[4/3] shadow-sm">
+                <iframe
+                  src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${mapQuery}`}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={`Carte - ${hotel.name}`}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Barre de confiance */}
+        <section className="py-8 px-4 bg-gray-50 border-t border-gray-100">
+          <div className="container mx-auto">
+            <div className="flex flex-wrap justify-center gap-10 text-sm">
+              <div className="flex items-center gap-2 text-tp/40">
+                <Shield className="h-4 w-4" />
+                <span>Réservation sécurisée</span>
+              </div>
+              <div className="flex items-center gap-2 text-tp/40">
+                <CreditCard className="h-4 w-4" />
+                <span>Mobile Money</span>
+              </div>
+              <div className="flex items-center gap-2 text-tp/40">
+                <Clock className="h-4 w-4" />
+                <span>Confirmation instantanée</span>
+              </div>
+              <div className="flex items-center gap-2 text-tp/40">
+                <Award className="h-4 w-4" />
+                <span>Meilleur tarif garanti</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer hotel={hotel} />
+    </div>
+  );
+}

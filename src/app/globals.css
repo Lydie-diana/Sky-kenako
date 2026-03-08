@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --tp: #5C3A21;
+  --th: #4A2E1A;
+  --tl: #FFFFFF;
+  --td: #2C1810;
+  --ta: #B91C1C;
+  --tf: "Playfair Display", serif;
+}
+
+@theme inline {
+  --color-tp: var(--tp);
+  --color-th: var(--th);
+  --color-tl: var(--tl);
+  --color-td: var(--td);
+  --color-ta: var(--ta);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
