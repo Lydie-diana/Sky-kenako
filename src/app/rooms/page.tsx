@@ -174,10 +174,10 @@ function RoomsContent() {
         />
 
         {/* Content */}
-        <div className="absolute inset-0 flex flex-col justify-end pb-10 px-4 md:px-12 lg:px-20">
-          <div className="container mx-auto">
+        <div className="absolute inset-0 flex flex-col justify-center px-4 md:px-12 lg:px-20">
+          <div className="container mx-auto text-center">
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-white/50 text-sm mb-4">
+            <div className="flex items-center justify-center gap-2 text-white/50 text-sm mb-4">
               <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
                 <Home className="h-3.5 w-3.5" />
                 Accueil
@@ -187,14 +187,14 @@ function RoomsContent() {
             </div>
 
             <h1
-              className="text-3xl md:text-4xl font-bold text-white drop-shadow-lg mb-3"
+              className="text-3xl md:text-4xl font-bold text-white italic drop-shadow-lg mb-3"
               style={{ fontFamily: templateFont }}
             >
               Nos Chambres
             </h1>
 
             {/* Stats */}
-            <div className="flex items-center gap-6 text-white/60 text-sm">
+            <div className="flex items-center justify-center gap-6 text-white/60 text-sm">
               <span className="flex items-center gap-2">
                 <BedDouble className="h-4 w-4" />
                 {totalRooms} chambres

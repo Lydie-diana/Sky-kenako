@@ -39,7 +39,11 @@ const templateFont = "var(--font-playfair), 'Playfair Display', serif";
 
 export default function RoomDetailPage() {
   return (
-    <Suspense>
+    <Suspense fallback={
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="h-8 w-8 border-2 border-tp border-t-transparent rounded-full animate-spin" />
+      </div>
+    }>
       <RoomDetailContent />
     </Suspense>
   );
@@ -52,6 +56,7 @@ function RoomDetailContent() {
 
   const [hotel, setHotel] = useState<HotelData>(HOTEL_FALLBACK);
   const [room, setRoom] = useState<(RoomTypeData & { photoUrls?: { url: string }[] }) | null>(null);
+  const [mounted, setMounted] = useState(false);
   const [loading, setLoading] = useState(true);
   const [photos, setPhotos] = useState<string[]>([]);
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
@@ -62,6 +67,7 @@ function RoomDetailContent() {
   const guests = searchParams.get("guests") || "2";
 
   useEffect(() => {
+    setMounted(true);
     getHotel().then(setHotel).catch(() => setHotel(HOTEL_FALLBACK));
     getReviewsStats().then(setReviewStats).catch(() => {});
 
@@ -89,20 +95,18 @@ function RoomDetailContent() {
     }
   };
 
-  if (loading) {
+  if (!mounted || loading) {
     return (
-      <>
-        <Navigation hotel={hotel} />
-        <div className="pt-20 min-h-screen bg-white flex items-center justify-center">
-          <div className="animate-pulse space-y-4 w-full max-w-5xl px-4">
-            <div className="h-[400px] bg-tp/5 rounded-2xl" />
-            <div className="h-8 bg-tp/10 rounded w-1/3 mt-6" />
-            <div className="h-6 bg-tp/5 rounded w-1/4" />
-            <div className="h-4 bg-tp/5 rounded w-full mt-4" />
-            <div className="h-4 bg-tp/5 rounded w-3/4" />
-          </div>
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="animate-pulse space-y-4 w-full max-w-5xl px-4">
+          <div className="h-20 bg-transparent" />
+          <div className="h-[400px] bg-tp/5 rounded-2xl" />
+          <div className="h-8 bg-tp/10 rounded w-1/3 mt-6" />
+          <div className="h-6 bg-tp/5 rounded w-1/4" />
+          <div className="h-4 bg-tp/5 rounded w-full mt-4" />
+          <div className="h-4 bg-tp/5 rounded w-3/4" />
         </div>
-      </>
+      </div>
     );
   }
 

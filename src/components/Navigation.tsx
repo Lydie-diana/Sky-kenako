@@ -89,7 +89,7 @@ export function Navigation({ hotel, transparent = false }: { hotel: HotelData; t
 
           <div className="flex items-center gap-3">
             <Link
-              href="/book"
+              href="/rooms"
               className={`text-sm px-5 h-9 hidden sm:flex items-center transition-all duration-300 rounded-lg font-medium ${
                 isTransparent
                   ? "bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border border-white/30"
@@ -136,7 +136,7 @@ export function Navigation({ hotel, transparent = false }: { hotel: HotelData; t
             ))}
             <div className="px-6 pt-6">
               <Link
-                href="/book"
+                href="/rooms"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full bg-tp hover:bg-th text-white rounded-xl h-12 font-medium flex items-center justify-center"
               >

@@ -17,6 +17,8 @@ import {
   CalendarDays,
   Award,
   BedDouble,
+  ArrowRight,
+  ZoomIn,
 } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -118,13 +120,11 @@ export default function HomePage() {
           >
             {/* Cover image */}
             <div className="absolute inset-0 bg-td" />
-            {hotel.coverImage && (
-              <img
-                src={hotel.coverImage}
-                alt={`${hotel.name} - Vue panoramique`}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            )}
+            <img
+              src={hotel.coverImage || (hotel.photos && hotel.photos.length > 0 ? hotel.photos[0].url : "/polygone.jpg")}
+              alt={`${hotel.name} - Vue panoramique`}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
             {/* Overlays */}
             <div
               className="absolute inset-0"
@@ -156,7 +156,7 @@ export default function HomePage() {
                 </div>
               </div>
               <h1
-                className="text-5xl md:text-6xl lg:text-7xl italic font-bold text-white leading-[1.1] max-w-2xl drop-shadow-lg"
+                className="text-4xl md:text-5xl italic font-bold text-white leading-[1.1] max-w-2xl drop-shadow-lg"
                 style={{ fontFamily: templateFont }}
               >
                 {hotel.name}
@@ -380,40 +380,124 @@ export default function HomePage() {
         </section>
 
         {/* ============================================ */}
-        {/* NOS SERVICES */}
+        {/* NOS SERVICES — 6 items + voir plus */}
         {/* ============================================ */}
         {hotel.amenities?.length > 0 && (
-          <section className="py-20 px-4 bg-gray-50">
-            <div className="container mx-auto">
-              <div className="text-center mb-12">
+          <section className="py-20 px-4 bg-[#fafaf8]">
+            <div className="container mx-auto max-w-6xl">
+              <div className="text-center mb-14">
+                <span className="text-tp/30 text-xs uppercase tracking-[0.2em] font-medium">
+                  Ce que nous offrons
+                </span>
                 <h2
-                  className="text-3xl md:text-4xl italic text-tp mb-2"
+                  className="text-2xl md:text-3xl italic text-tp mt-2 mb-3"
                   style={{ fontFamily: templateFont }}
                 >
-                  Découvrez nos services
+                  Nos services
                 </h2>
-                <p className="text-tp/40 text-sm">
-                  Des prestations de qualité pour votre confort
+                <p className="text-tp/40 text-sm max-w-md mx-auto">
+                  Des prestations soigneusement sélectionnées pour un séjour
+                  d&apos;exception en bord de mer.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-                {hotel.amenities.map((amenity) => {
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {hotel.amenities.slice(0, 8).map((amenity) => {
                   const Icon = amenityIcons[amenity] || Sparkles;
                   return (
                     <div
                       key={amenity}
-                      className="bg-white rounded-2xl p-6 text-center group hover:bg-tp transition-all duration-400 cursor-default shadow-sm border border-tp/5 hover:border-transparent hover:shadow-lg"
+                      className="group bg-white rounded-2xl p-6 text-center border border-tp/8 hover:border-tp/20 hover:shadow-lg transition-all duration-300 cursor-default"
                     >
-                      <div className="h-12 w-12 rounded-xl bg-tl group-hover:bg-white/10 flex items-center justify-center mx-auto mb-4 transition-all duration-400">
-                        <Icon className="h-6 w-6 text-tp group-hover:text-white transition-colors duration-400" />
+                      <div className="h-12 w-12 rounded-xl bg-tp/5 group-hover:bg-tp flex items-center justify-center mx-auto mb-4 transition-all duration-300">
+                        <Icon className="h-5 w-5 text-tp group-hover:text-white transition-colors duration-300" />
                       </div>
-                      <span className="text-sm font-medium text-tp group-hover:text-white transition-colors duration-400">
+                      <span className="text-sm font-semibold text-tp">
                         {amenityLabels[amenity] || amenity}
                       </span>
                     </div>
                   );
                 })}
+              </div>
+
+              <div className="text-center mt-10">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-tp hover:text-th transition-colors group"
+                >
+                  Voir tous nos services
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ============================================ */}
+        {/* APERÇU GALERIE — photos + voir plus */}
+        {/* ============================================ */}
+        {hotel.photos?.length > 0 && (
+          <section className="py-20 px-4 bg-white">
+            <div className="container mx-auto max-w-6xl">
+              <div className="text-center mb-14">
+                <span className="text-tp/30 text-xs uppercase tracking-[0.2em] font-medium">
+                  En images
+                </span>
+                <h2
+                  className="text-2xl md:text-3xl italic text-tp mt-2 mb-3"
+                  style={{ fontFamily: templateFont }}
+                >
+                  Notre galerie
+                </h2>
+                <p className="text-tp/40 text-sm max-w-md mx-auto">
+                  Plongez dans l&apos;univers de {hotel.name} à travers nos
+                  plus belles photos.
+                </p>
+              </div>
+
+              {/* Grille : 4 images alignées */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 rounded-xl overflow-hidden">
+                {hotel.photos.slice(0, 4).map((photo, i) => (
+                  <Link
+                    key={photo.id || i}
+                    href="/gallery"
+                    className="relative group overflow-hidden cursor-pointer aspect-[4/3]"
+                  >
+                    <img
+                      src={photo.url}
+                      alt={`${hotel.name} - ${i + 1}`}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                      <div className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg">
+                        <ZoomIn className="h-4 w-4 text-tp" />
+                      </div>
+                    </div>
+                    {/* Dernière image : overlay compteur si plus de photos */}
+                    {i === Math.min(hotel.photos.length, 4) - 1 && hotel.photos.length > 4 && (
+                      <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                        <div className="text-center">
+                          <span className="text-white text-2xl font-bold">
+                            +{hotel.photos.length - 4}
+                          </span>
+                          <p className="text-white/70 text-xs mt-1">photos</p>
+                        </div>
+                      </div>
+                    )}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="text-center mt-10">
+                <Link
+                  href="/gallery"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-tp hover:text-th transition-colors group"
+                >
+                  Voir toute la galerie
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
               </div>
             </div>
           </section>
