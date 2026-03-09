@@ -322,7 +322,7 @@ function RoomsContent() {
                         {checkIn && checkOut && avail && (
                           <div className={`absolute top-4 left-4 rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur-sm ${
                             avail.available
-                              ? "bg-green-500/90 text-white"
+                              ? "bg-tp/90 text-white"
                               : "bg-red-500/90 text-white"
                           }`}>
                             {avail.available ? `${avail.roomsAvailable} disponible${avail.roomsAvailable > 1 ? "s" : ""}` : "Complet"}
@@ -334,10 +334,6 @@ function RoomsContent() {
                           </div>
                         )}
 
-                        {/* Room count badge */}
-                        <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full">
-                          {room.totalRooms} chambre{room.totalRooms > 1 ? "s" : ""} disponible{room.totalRooms > 1 ? "s" : ""}
-                        </div>
                       </Link>
 
                       {/* Content Section */}
@@ -413,12 +409,12 @@ function RoomsContent() {
 
                         {/* Total if dates */}
                         {checkIn && checkOut && avail?.available && (
-                          <div className="bg-green-50 rounded-xl px-4 py-3 mb-5">
+                          <div className="border border-tp/10 rounded-xl px-5 py-4 mb-5">
                             <div className="flex items-center justify-between">
-                              <span className="text-sm text-green-700">
-                                Total pour {avail.nights} nuit{avail.nights > 1 ? "s" : ""}
-                              </span>
-                              <span className="text-lg font-bold text-green-700">
+                              <div>
+                                <span className="text-xs text-tp/35 uppercase tracking-wider">Total pour {avail.nights} nuit{avail.nights > 1 ? "s" : ""}</span>
+                              </div>
+                              <span className="text-xl font-bold text-tp" style={{ fontFamily: templateFont }}>
                                 {formatPrice(avail.totalPrice, hotel.currency)}
                               </span>
                             </div>
@@ -427,25 +423,13 @@ function RoomsContent() {
 
                         {/* Buttons */}
                         <div className="flex gap-3 mt-auto">
-                          {whatsappLink ? (
-                            <a
-                              href={whatsappLink}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex-1 bg-tp hover:bg-th text-white rounded-xl h-11 text-sm font-medium transition-colors flex items-center justify-center gap-2"
-                            >
-                              Réserver
-                              <ArrowRight className="h-4 w-4" />
-                            </a>
-                          ) : (
-                            <a
-                              href={`tel:${hotel.phone}`}
-                              className="flex-1 bg-tp hover:bg-th text-white rounded-xl h-11 text-sm font-medium transition-colors flex items-center justify-center gap-2"
-                            >
-                              Réserver
-                              <ArrowRight className="h-4 w-4" />
-                            </a>
-                          )}
+                          <Link
+                            href={`/book?room=${roomId}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guestsNum}`}
+                            className="flex-1 bg-tp hover:bg-th text-white rounded-xl h-11 text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                          >
+                            Réserver
+                            <ArrowRight className="h-4 w-4" />
+                          </Link>
                           <Link
                             href={`/rooms/${roomId}?checkIn=${checkIn}&checkOut=${checkOut}&guests=${guestsNum}`}
                             className="flex-1 border border-tp/15 text-tp hover:bg-tp/5 rounded-xl h-11 text-sm font-medium transition-colors flex items-center justify-center gap-2"
@@ -492,10 +476,10 @@ function RoomsContent() {
               <div className="w-12 h-12 bg-tp/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CreditCard className="h-6 w-6 text-tp" />
               </div>
-              <h3 className="font-semibold text-tp mb-2">Moyens de paiement</h3>
+              <h3 className="font-semibold text-tp mb-2">Paiement sur place</h3>
               <div className="text-sm text-tp/50 space-y-1">
                 <p>Espèces, Mobile Money</p>
-                <p>Virement bancaire</p>
+                <p>Réglez à votre arrivée</p>
               </div>
             </div>
 

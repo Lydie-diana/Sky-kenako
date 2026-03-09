@@ -357,10 +357,10 @@ export default function HomePage() {
                     )}
 
                     <Link
-                      href="/rooms"
+                      href={`/rooms/${roomType._id || roomType.id}`}
                       className="w-full bg-tp hover:bg-th rounded-xl h-10 text-sm font-medium transition-all duration-300 text-white flex items-center justify-center"
                     >
-                      Réserver
+                      Voir la chambre
                     </Link>
                   </div>
                 </div>

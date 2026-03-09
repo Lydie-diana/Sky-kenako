@@ -10,13 +10,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize,
-  Phone,
   ArrowRight,
   ArrowLeft,
   Clock,
   Star,
   Share2,
-  Bath,
   Check,
 } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
@@ -24,15 +22,16 @@ import { Footer } from "@/components/Footer";
 import {
   amenityIcons,
   amenityLabels,
-  bedIcons,
   bedLabels,
 } from "@/lib/amenity-maps";
 import { formatPrice } from "@/lib/utils";
 import {
   getHotel,
   getRoom,
+  getReviewsStats,
   type HotelData,
   type RoomTypeData,
+  type ReviewStatsData,
 } from "@/lib/api";
 import { HOTEL_FALLBACK } from "@/lib/hotel-data";
 
@@ -56,6 +55,7 @@ function RoomDetailContent() {
   const [loading, setLoading] = useState(true);
   const [photos, setPhotos] = useState<string[]>([]);
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+  const [reviewStats, setReviewStats] = useState<ReviewStatsData | null>(null);
 
   const checkIn = searchParams.get("checkIn") || "";
   const checkOut = searchParams.get("checkOut") || "";
@@ -63,6 +63,7 @@ function RoomDetailContent() {
 
   useEffect(() => {
     getHotel().then(setHotel).catch(() => setHotel(HOTEL_FALLBACK));
+    getReviewsStats().then(setReviewStats).catch(() => {});
 
     getRoom(roomId)
       .then((data) => {
@@ -79,13 +80,6 @@ function RoomDetailContent() {
       })
       .catch(() => setLoading(false));
   }, [roomId]);
-
-  const getWhatsappLink = () => {
-    if (!hotel.whatsapp || !room) return null;
-    return `https://wa.me/${hotel.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-      `Bonjour, je souhaite réserver une ${room.name}${checkIn ? ` du ${checkIn} au ${checkOut}` : ""}.`
-    )}`;
-  };
 
   const handleShare = async () => {
     if (navigator.share) {
@@ -132,8 +126,6 @@ function RoomDetailContent() {
     );
   }
 
-  const whatsappLink = getWhatsappLink();
-  const totalBeds = room.beds?.reduce((sum, b) => sum + b.count, 0) || 0;
 
   return (
     <>
@@ -250,17 +242,22 @@ function RoomDetailContent() {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="bg-tp text-white text-xs font-medium px-3 py-1 rounded-full">
-              Chambres de luxe
-            </span>
-            <div className="flex items-center gap-1">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-              ))}
+          {(hotel.stars || reviewStats) && (
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              {hotel.stars && (
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: hotel.stars }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+              )}
+              {reviewStats && reviewStats.totalReviews > 0 && (
+                <span className="text-tp/50 text-sm">
+                  {reviewStats.averageRating.toFixed(1)} ({reviewStats.totalReviews} Avis)
+                </span>
+              )}
             </div>
-            <span className="text-tp/50 text-sm">4.9 (245 Avis)</span>
-          </div>
+          )}
 
           {/* Price + Specs + Book button row */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-2">
@@ -273,38 +270,24 @@ function RoomDetailContent() {
             </div>
 
             {/* Book button */}
-            {whatsappLink ? (
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-tp hover:bg-th text-white rounded-xl h-12 px-8 text-sm font-semibold transition-colors flex items-center justify-center gap-2 shrink-0"
-              >
-                Réserver maintenant
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            ) : (
-              <a
-                href={`tel:${hotel.phone}`}
-                className="bg-tp hover:bg-th text-white rounded-xl h-12 px-8 text-sm font-semibold transition-colors flex items-center justify-center gap-2 shrink-0"
-              >
-                Réserver maintenant
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            )}
+            <Link
+              href={`/book?room=${room._id || room.id}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`}
+              className="bg-tp hover:bg-th text-white rounded-xl h-12 px-8 text-sm font-semibold transition-colors flex items-center justify-center gap-2 shrink-0"
+            >
+              Réserver maintenant
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           {/* Specs row + Share */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-tp/10">
             <div className="flex flex-wrap items-center gap-5 text-sm text-tp/50">
-              <span className="flex items-center gap-2">
-                <BedDouble className="h-4 w-4" />
-                {totalBeds} Lit{totalBeds > 1 ? "s" : ""}
-              </span>
-              <span className="flex items-center gap-2">
-                <Bath className="h-4 w-4" />
-                1 Bain
-              </span>
+              {room.beds?.map((bed, i) => (
+                <span key={i} className="flex items-center gap-2">
+                  <BedDouble className="h-4 w-4" />
+                  {bed.count} {bedLabels[bed.type] || `Lit ${bed.type}`}
+                </span>
+              ))}
               {room.size && (
                 <span className="flex items-center gap-2">
                   <Maximize className="h-4 w-4" />
@@ -328,17 +311,19 @@ function RoomDetailContent() {
           {/* ============================================ */}
           {/* APERÇU (Description) */}
           {/* ============================================ */}
-          <div className="py-8 border-b border-tp/10">
-            <h2
-              className="text-xl font-bold text-tp mb-4"
-              style={{ fontFamily: templateFont }}
-            >
-              Aperçu
-            </h2>
-            <p className="text-tp/50 leading-relaxed whitespace-pre-line text-[15px]">
-              {room.description || "Chambre confortable avec toutes les commodités nécessaires pour un séjour agréable."}
-            </p>
-          </div>
+          {room.description && (
+            <div className="py-8 border-b border-tp/10">
+              <h2
+                className="text-xl font-bold text-tp mb-4"
+                style={{ fontFamily: templateFont }}
+              >
+                Aperçu
+              </h2>
+              <p className="text-tp/50 leading-relaxed whitespace-pre-line text-[15px]">
+                {room.description}
+              </p>
+            </div>
+          )}
 
           {/* ============================================ */}
           {/* ÉQUIPEMENTS DE LA CHAMBRE */}
@@ -383,49 +368,65 @@ function RoomDetailContent() {
               Règles de réservation
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Arrivée */}
+              {/* Horaires */}
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <Clock className="h-5 w-5 text-amber-500" />
-                  <h3 className="text-base font-semibold text-tp">Arrivée</h3>
+                  <h3 className="text-base font-semibold text-tp">Horaires</h3>
                 </div>
                 <div className="space-y-3">
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-sm text-tp/50">Arrivée à partir de {hotel.checkInTime || "08:00"}</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-sm text-tp/50">Arrivée anticipée selon disponibilité</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-sm text-tp/50">Pièce d&apos;identité valide requise</span>
-                  </div>
+                  {hotel.checkInTime && (
+                    <div className="flex items-start gap-2.5">
+                      <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                      <span className="text-sm text-tp/50">Arrivée à partir de {hotel.checkInTime}</span>
+                    </div>
+                  )}
+                  {hotel.checkOutTime && (
+                    <div className="flex items-start gap-2.5">
+                      <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                      <span className="text-sm text-tp/50">Départ avant {hotel.checkOutTime}</span>
+                    </div>
+                  )}
                 </div>
               </div>
 
-              {/* Départ */}
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <Clock className="h-5 w-5 text-amber-500" />
-                  <h3 className="text-base font-semibold text-tp">Départ</h3>
+              {/* Politiques */}
+              {hotel.policies && (
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <Check className="h-5 w-5 text-amber-500" />
+                    <h3 className="text-base font-semibold text-tp">Politiques</h3>
+                  </div>
+                  <div className="space-y-3">
+                    {hotel.policies.cancellationHours > 0 && (
+                      <div className="flex items-start gap-2.5">
+                        <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                        <span className="text-sm text-tp/50">
+                          Annulation gratuite jusqu&apos;à {hotel.policies.cancellationHours}h avant l&apos;arrivée
+                        </span>
+                      </div>
+                    )}
+                    <div className="flex items-start gap-2.5">
+                      <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                      <span className="text-sm text-tp/50">
+                        Enfants {hotel.policies.childrenAllowed ? "acceptés" : "non acceptés"}
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                      <span className="text-sm text-tp/50">
+                        Animaux {hotel.policies.petsAllowed ? "acceptés" : "non acceptés"}
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                      <span className="text-sm text-tp/50">
+                        {hotel.policies.smokingAllowed ? "Fumeur autorisé" : "Non-fumeur"}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div className="space-y-3">
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-sm text-tp/50">Départ jusqu&apos;à {hotel.checkOutTime || "12:00"}</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-sm text-tp/50">Départ tardif disponible sur demande</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-sm text-tp/50">Départ express disponible</span>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         </section>
