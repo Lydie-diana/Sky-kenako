@@ -123,11 +123,13 @@ const eventFeatures = [
 export default function ServicesPage() {
   const [hotel, setHotel] = useState<HotelData>(HOTEL_FALLBACK);
   const [heroLoaded, setHeroLoaded] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getHotel()
       .then(setHotel)
-      .catch(() => setHotel(HOTEL_FALLBACK));
+      .catch(() => setHotel(HOTEL_FALLBACK))
+      .finally(() => setLoading(false));
   }, []);
 
   const coverImage =
@@ -152,6 +154,14 @@ export default function ServicesPage() {
     hotel.photos && hotel.photos.length > 4
       ? hotel.photos[4].url
       : "/sky.jpg";
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="w-8 h-8 border-2 border-tp/20 border-t-th rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -279,8 +289,19 @@ export default function ServicesPage() {
       {/* ============================================ */}
       <section className="py-14 md:py-16 px-4 bg-tp">
         <div className="container mx-auto max-w-4xl">
-          <div className="grid grid-cols-3 gap-6 md:gap-10 text-center">
+          <div className="grid grid-cols-4 gap-6 md:gap-10 text-center">
             <div className="relative">
+              <p
+                className="text-3xl md:text-5xl font-bold text-white"
+                style={{ fontFamily: templateFont }}
+              >
+                700<span className="text-white/40">+</span>
+              </p>
+              <p className="text-white/40 text-xs md:text-sm mt-2 font-light tracking-wide">
+                Clients satisfaits
+              </p>
+            </div>
+            <div className="relative border-x border-white/10">
               <p
                 className="text-3xl md:text-5xl font-bold text-white"
                 style={{ fontFamily: templateFont }}
@@ -291,7 +312,7 @@ export default function ServicesPage() {
                 Chambres équipées
               </p>
             </div>
-            <div className="relative border-x border-white/10">
+            <div className="relative border-r border-white/10">
               <p
                 className="text-3xl md:text-5xl font-bold text-white"
                 style={{ fontFamily: templateFont }}

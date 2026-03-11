@@ -60,18 +60,20 @@ export default function HomePage() {
   const [checkInDate, setCheckInDate] = useState<Date | undefined>(undefined);
   const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(undefined);
   const [guestsNum, setGuestsNum] = useState(2);
+  const [loading, setLoading] = useState(true);
 
   // Fetch data from API
   useEffect(() => {
-    getHotel()
-      .then(setHotel)
-      .catch(() => setHotel(HOTEL_FALLBACK));
-    getRooms()
-      .then(setRoomTypes)
-      .catch(() => setRoomTypes(ROOMS_FALLBACK));
-    getReviews(3)
-      .then((data) => setReviews(data.length > 0 ? data : REVIEWS_FALLBACK))
-      .catch(() => setReviews(REVIEWS_FALLBACK));
+    Promise.all([
+      getHotel().catch(() => HOTEL_FALLBACK),
+      getRooms().catch(() => ROOMS_FALLBACK),
+      getReviews(3).then((data) => (data.length > 0 ? data : REVIEWS_FALLBACK)).catch(() => REVIEWS_FALLBACK),
+    ]).then(([hotelData, roomsData, reviewsData]) => {
+      setHotel(hotelData);
+      setRoomTypes(roomsData);
+      setReviews(reviewsData);
+      setLoading(false);
+    });
   }, []);
 
   const checkIn = checkInDate ? format(checkInDate, "yyyy-MM-dd") : "";
@@ -103,6 +105,14 @@ export default function HomePage() {
   const lowestPrice = roomTypes.length
     ? Math.min(...roomTypes.map((r) => r.basePrice))
     : null;
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="w-8 h-8 border-2 border-tp/20 border-t-th rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white">

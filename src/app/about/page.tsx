@@ -132,11 +132,13 @@ function CircleProgress({ percent, size = 100, stroke = 6 }: { percent: number; 
 export default function AboutPage() {
   const [hotel, setHotel] = useState<HotelData>(HOTEL_FALLBACK);
   const [heroLoaded, setHeroLoaded] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getHotel()
       .then(setHotel)
-      .catch(() => setHotel(HOTEL_FALLBACK));
+      .catch(() => setHotel(HOTEL_FALLBACK))
+      .finally(() => setLoading(false));
   }, []);
 
   const coverImage =
@@ -153,6 +155,14 @@ export default function AboutPage() {
     hotel.photos && hotel.photos.length > 2
       ? hotel.photos[2].url
       : "/polygone.jpg";
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="w-8 h-8 border-2 border-tp/20 border-t-th rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <>
