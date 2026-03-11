@@ -120,7 +120,7 @@ export default function HomePage() {
             {/* Cover image */}
             <div className="absolute inset-0 bg-td" />
             <img
-              src={hotel.coverImage || (hotel.photos && hotel.photos.length > 0 ? hotel.photos[0].url : "/image-accueil.jpg")}
+              src={hotel.coverImage || (hotel.photos && hotel.photos.length > 0 ? hotel.photos[0].url : "/sky.jpg")}
               alt={`${hotel.name} - Vue panoramique`}
               className="absolute inset-0 w-full h-full object-cover"
             />

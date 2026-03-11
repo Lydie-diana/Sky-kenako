@@ -151,7 +151,7 @@ export default function ServicesPage() {
   const eventImage =
     hotel.photos && hotel.photos.length > 4
       ? hotel.photos[4].url
-      : "/salle-conference.jpg";
+      : "/sky.jpg";
 
   return (
     <>
