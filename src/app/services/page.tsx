@@ -36,88 +36,88 @@ interface ServiceItem {
 const mainServices: ServiceItem[] = [
   {
     icon: UtensilsCrossed,
-    label: "Restaurant",
+    label: "Restaurant panoramique",
     description:
-      "Cuisine camerounaise authentique et plats internationaux servis face à l'océan Atlantique.",
+      "Situé au 6e étage avec vue sur la mer, notre restaurant de 80 places vous propose une cuisine africaine, française et italienne. Petit-déjeuner buffet, à la carte ou continental chaque matin.",
   },
   {
     icon: Coffee,
-    label: "Bar & Lounge",
+    label: "Bar & Coffee Shop",
     description:
-      "Cocktails, boissons fraîches et bières locales dans une ambiance conviviale en bord de mer.",
-  },
-  {
-    icon: Waves,
-    label: "Piscine extérieure",
-    description:
-      "Piscine en plein air avec vue panoramique sur l'océan, idéale pour se détendre au soleil.",
+      "Détendez-vous autour d'un cocktail, d'une bière locale bien fraîche ou d'un café, dans une ambiance conviviale au sein de notre bar et coffee shop.",
   },
   {
     icon: Umbrella,
-    label: "Accès plage privée",
+    label: "Proximité plage",
     description:
-      "Accès direct à la plage depuis l'hôtel avec baignoires naturelles sécurisées pour les enfants.",
+      "L'hôtel se trouve à seulement 2 minutes à pied des plages de Kribi. Sable doré, cocotiers et eaux de l'Atlantique vous attendent à quelques pas.",
   },
   {
     icon: Bell,
-    label: "Service en chambre",
+    label: "Service en chambre 24/7",
     description:
-      "Commandez repas et boissons directement dans le confort de votre chambre, à toute heure.",
+      "Profitez de repas et boissons servis directement dans le confort de votre chambre, 24 heures sur 24, 7 jours sur 7.",
   },
   {
-    icon: Flame,
-    label: "Barbecue en plein air",
+    icon: Waves,
+    label: "Salle de fitness & Jeux",
     description:
-      "Grillades de poissons frais et de viandes préparées devant vous dans un cadre tropical unique.",
+      "Restez en forme dans notre salle de fitness ou détendez-vous dans notre salle de jeux avec billard, pour des moments de loisir et de bien-être.",
+  },
+  {
+    icon: Navigation2,
+    label: "Salle de conférence",
+    description:
+      "Notre salle de conférence modulable de 200 places est idéale pour vos séminaires, réunions professionnelles et événements d'envergure.",
   },
 ];
 
 const complementaryServices: ServiceItem[] = [
   {
     icon: Wifi,
-    label: "WiFi haut débit",
+    label: "WiFi gratuit illimité",
     description:
-      "Connexion Internet gratuite dans toutes les chambres et espaces communs.",
+      "Connexion Wi-Fi gratuite et illimitée disponible dans toutes les chambres et les espaces communs de l'hôtel.",
   },
   {
     icon: Wind,
     label: "Climatisation",
     description:
-      "Climatisation individuelle dans chaque chambre pour un confort optimal.",
+      "Chaque chambre dispose d'une climatisation individuelle pour un confort optimal, même pendant les journées les plus chaudes.",
   },
   {
     icon: Tv,
-    label: "TV satellite",
+    label: "Smart TV 75+ chaînes",
     description:
-      "Écran plat avec chaînes internationales pour votre divertissement.",
+      "Smart TV avec plus de 75 chaînes satellites dans toutes les chambres pour votre divertissement.",
   },
   {
     icon: Car,
-    label: "Parking sécurisé",
+    label: "Parking gratuit",
     description:
-      "Parking intérieur et extérieur gratuit, accessible 24h/24.",
+      "Parking privé gratuit et sécurisé sur place, accessible à tout moment pour nos clients.",
   },
   {
     icon: Shirt,
     label: "Blanchisserie",
     description:
-      "Service de blanchisserie et repassage pour des vêtements impeccables.",
+      "Service de blanchisserie disponible pour que vous profitiez de votre séjour l'esprit léger.",
   },
   {
-    icon: Navigation2,
-    label: "Service navette",
+    icon: Car,
+    label: "Location de voiture",
     description:
-      "Transferts aéroport et gare organisés pour un voyage sans souci.",
+      "Service de location de voiture disponible sur demande pour explorer Kribi et ses environs en toute liberté.",
   },
 ];
 
 const eventFeatures = [
-  "Salles modulables de 20 à 150 personnes",
-  "Équipement audiovisuel complet (vidéoprojecteur, micro, sonorisation)",
-  "Service traiteur personnalisé",
-  "WiFi haut débit et connexion sécurisée",
-  "Cadre exceptionnel en bord de mer",
-  "Coordinateur événementiel dédié",
+  "Salle de conférence modulable de 200 places",
+  "Équipement professionnel sur place",
+  "Service traiteur avec cuisine africaine, française et italienne",
+  "Connexion Wi-Fi haut débit gratuite",
+  "Cadre paisible à proximité de la mer et des chutes de la Lobé",
+  "Accompagnement personnalisé pour chaque événement",
 ];
 
 export default function ServicesPage() {
@@ -151,7 +151,7 @@ export default function ServicesPage() {
   const eventImage =
     hotel.photos && hotel.photos.length > 4
       ? hotel.photos[4].url
-      : "/polygone.jpg";
+      : "/salle-conference.jpg";
 
   return (
     <>
@@ -171,37 +171,35 @@ export default function ServicesPage() {
           <div className="absolute inset-0 bg-black/50" />
         </div>
 
-        <div className="relative h-full flex flex-col justify-end pb-16 md:pb-20 px-8 md:px-14 lg:px-20">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-1 mb-4">
-              <div className="flex items-center gap-1 bg-white/10 backdrop-blur-sm rounded-full px-3 py-1 border border-white/15">
-                {Array.from({ length: hotel.stars || 3 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className="h-3 w-3 fill-amber-400 text-amber-400"
-                  />
-                ))}
-                <span className="text-white/70 text-[11px] ml-1.5 font-medium uppercase tracking-wider">
-                  Services Premium
-                </span>
-              </div>
+        <div className="relative h-full flex flex-col items-center justify-center text-center px-4">
+          <div className="flex items-center gap-1 mb-4">
+            <div className="flex items-center gap-1 bg-white/10 backdrop-blur-sm rounded-full px-3 py-1 border border-white/15">
+              {Array.from({ length: hotel.stars || 3 }).map((_, i) => (
+                <Star
+                  key={i}
+                  className="h-3 w-3 fill-amber-400 text-amber-400"
+                />
+              ))}
+              <span className="text-white/70 text-[11px] ml-1.5 font-medium uppercase tracking-wider">
+                Services Premium
+              </span>
             </div>
-            <h1
-              className="text-3xl md:text-4xl font-bold text-white italic leading-[1.1] drop-shadow-lg"
-              style={{ fontFamily: templateFont }}
-            >
-              Nos Services
-            </h1>
-            <p className="text-white/60 mt-4 text-sm md:text-base max-w-lg leading-relaxed font-light">
-              Découvrez tout ce que nous mettons à votre disposition pour un
-              séjour d&apos;exception à Kribi, entre confort moderne et charme
-              tropical.
-            </p>
           </div>
+          <h1
+            className="text-3xl md:text-4xl font-bold text-white italic leading-[1.1] drop-shadow-lg"
+            style={{ fontFamily: templateFont }}
+          >
+            Nos Services
+          </h1>
+          <p className="text-white/60 mt-4 text-sm md:text-base max-w-lg leading-relaxed font-light">
+            Découvrez l&apos;ensemble des prestations que nous avons pensées
+            pour vous offrir un séjour d&apos;exception à Kribi, entre
+            confort et authenticité.
+          </p>
         </div>
 
         {/* Bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-32" style={{ background: "linear-gradient(to top, white 0%, rgba(255,255,255,0.987) 8%, rgba(255,255,255,0.951) 16%, rgba(255,255,255,0.896) 24%, rgba(255,255,255,0.825) 32%, rgba(255,255,255,0.741) 40%, rgba(255,255,255,0.648) 48%, rgba(255,255,255,0.55) 55%, rgba(255,255,255,0.45) 62%, rgba(255,255,255,0.352) 68%, rgba(255,255,255,0.259) 74%, rgba(255,255,255,0.175) 80%, rgba(255,255,255,0.104) 86%, rgba(255,255,255,0.049) 92%, rgba(255,255,255,0.013) 96%, rgba(255,255,255,0) 100%)" }} />
       </section>
 
       {/* ============================================ */}
@@ -257,15 +255,15 @@ export default function ServicesPage() {
                 </h2>
                 <div className="w-12 h-0.5 bg-tp/15 mb-5" />
                 <p className="text-tp/50 text-sm leading-[1.8] mb-7">
-                  À l&apos;Hôtel Les Polygones, nous croyons que chaque détail
-                  compte. Notre équipe dévouée veille à ce que votre séjour soit
-                  une expérience mémorable, du restaurant gastronomique à la
-                  piscine en passant par notre plage privée. Chaque prestation
-                  est pensée pour votre bien-être et votre confort.
+                  Au Sky Kenako Hôtel, chaque détail est pensé pour votre
+                  bien-être. Notre équipe dévouée veille à ce que votre séjour
+                  soit une parenthèse de sérénité, que vous profitiez de notre
+                  restaurant panoramique, de la terrasse ou d&apos;une excursion
+                  aux Chutes de la Lobé. Ici, on y revient par satisfaction.
                 </p>
                 <Link
                   href="/rooms"
-                  className="inline-flex items-center gap-2.5 bg-tp text-white px-7 py-3 text-sm font-semibold hover:bg-th transition-all duration-300 rounded-full"
+                  className="inline-flex items-center gap-2.5 bg-th text-white px-7 py-3 text-sm font-semibold hover:bg-tp transition-all duration-300 rounded-lg"
                 >
                   Découvrir nos chambres
                   <ArrowRight className="h-4 w-4" />
@@ -287,7 +285,7 @@ export default function ServicesPage() {
                 className="text-3xl md:text-5xl font-bold text-white"
                 style={{ fontFamily: templateFont }}
               >
-                21<span className="text-white/40">+</span>
+                56<span className="text-white/40">+</span>
               </p>
               <p className="text-white/40 text-xs md:text-sm mt-2 font-light tracking-wide">
                 Chambres équipées
@@ -298,7 +296,7 @@ export default function ServicesPage() {
                 className="text-3xl md:text-5xl font-bold text-white"
                 style={{ fontFamily: templateFont }}
               >
-                16<span className="text-white/40">+</span>
+                17<span className="text-white/40">+</span>
               </p>
               <p className="text-white/40 text-xs md:text-sm mt-2 font-light tracking-wide">
                 Services disponibles
@@ -324,8 +322,7 @@ export default function ServicesPage() {
       {/* ============================================ */}
       <section className="py-20 md:py-28 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14">
-            <div>
+          <div className="text-center mb-14">
               <span className="text-tp/25 text-[11px] uppercase tracking-[0.25em] font-medium">
                 Ce que nous offrons
               </span>
@@ -335,18 +332,10 @@ export default function ServicesPage() {
               >
                 Nos Services Principaux
               </h2>
-              <p className="text-tp/40 text-sm max-w-md leading-relaxed">
+              <p className="text-tp/40 text-sm max-w-md mx-auto leading-relaxed">
                 Les prestations essentielles pour un séjour d&apos;exception en
                 bord de mer.
               </p>
-            </div>
-            <Link
-              href="/contact"
-              className="mt-5 md:mt-0 inline-flex items-center gap-2 text-sm font-semibold text-tp border border-tp/15 rounded-full px-6 py-2.5 hover:bg-tp hover:text-white transition-all duration-300 group"
-            >
-              En savoir plus
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -399,7 +388,7 @@ export default function ServicesPage() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(92,58,33,0.88) 0%, rgba(74,46,26,0.92) 50%, rgba(92,58,33,0.90) 100%)",
+                "linear-gradient(180deg, rgba(1,2,4,0.88) 0%, rgba(1,2,4,0.92) 50%, rgba(1,2,4,0.88) 100%)",
             }}
           />
         </div>
@@ -471,9 +460,9 @@ export default function ServicesPage() {
               </h2>
               <p className="text-tp/50 text-sm leading-relaxed mb-6">
                 Organisez vos événements professionnels ou privés dans un cadre
-                exceptionnel face à l&apos;océan. Notre équipe vous accompagne
-                dans l&apos;organisation de séminaires, conférences, mariages et
-                célébrations pour des moments inoubliables.
+                unique à Kribi. Séminaires d&apos;entreprise, réunions de
+                travail, célébrations familiales ou mariages : notre équipe vous
+                accompagne de A à Z pour faire de chaque occasion un succès.
               </p>
               <ul className="space-y-3 mb-8">
                 {eventFeatures.map((feature) => (
@@ -485,7 +474,7 @@ export default function ServicesPage() {
               </ul>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-tp text-white px-8 py-3.5 text-sm font-semibold hover:bg-th transition-colors"
+                className="inline-flex items-center gap-2 bg-th text-white px-8 py-3.5 text-sm font-semibold hover:bg-tp transition-colors rounded-lg"
               >
                 Demander un devis
                 <ArrowRight className="h-4 w-4" />
@@ -511,32 +500,32 @@ export default function ServicesPage() {
         <div className="container mx-auto">
           <div className="rounded-3xl px-8 md:px-16 py-14 text-center relative overflow-hidden bg-tp">
             <img
-              src="/polygone.jpg"
-              alt="Kribi"
+              src="/sky.jpg"
+              alt="Sky Kenako Hôtel"
               className="absolute inset-0 w-full h-full object-cover object-bottom"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to right, rgba(44,24,16,0.75) 0%, rgba(92,58,33,0.8) 100%)",
+                  "linear-gradient(to right, rgba(1,2,4,0.82) 0%, rgba(1,2,4,0.75) 50%, rgba(1,2,4,0.82) 100%)",
               }}
             />
             <div className="relative">
               <p className="text-white/50 text-sm font-medium tracking-wider uppercase mb-3">
-                Prêt à découvrir nos services ?
+                Prêt à vivre l&apos;expérience Sky Kenako ?
               </p>
               <h2
                 className="text-2xl md:text-3xl italic text-white mb-6"
                 style={{ fontFamily: templateFont }}
               >
-                Réservez votre séjour d&apos;exception
+                Réservez votre séjour de rêve
                 <br />
-                face à l&apos;océan Atlantique
+                au cœur de Kribi
               </h2>
               <Link
                 href="/contact"
-                className="inline-flex items-center bg-white text-tp hover:bg-white/90 rounded-full h-12 px-10 font-semibold transition-all duration-300"
+                className="inline-flex items-center bg-white text-tp hover:bg-white/90 rounded-lg h-12 px-10 font-semibold transition-all duration-300"
               >
                 Nous contacter
               </Link>

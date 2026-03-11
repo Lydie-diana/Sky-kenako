@@ -119,7 +119,7 @@ function RoomDetailContent() {
           <p className="text-tp/50 text-lg">Chambre introuvable</p>
           <Link
             href="/rooms"
-            className="inline-flex items-center gap-2 bg-tp hover:bg-th text-white rounded-xl h-11 px-6 text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 bg-th hover:bg-tp text-white rounded-lg h-11 px-6 text-sm font-medium transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Retour aux chambres
@@ -142,7 +142,7 @@ function RoomDetailContent() {
         <div className="container mx-auto px-4 md:px-12 pt-4 pb-2">
           <Link
             href={`/rooms?checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`}
-            className="inline-flex items-center gap-2 text-tp/50 hover:text-tp bg-gray-50 hover:bg-gray-100 rounded-xl px-4 py-2.5 text-sm font-medium transition-all"
+            className="inline-flex items-center gap-2 text-tp/50 hover:text-tp bg-gray-50 hover:bg-gray-100 rounded-lg px-4 py-2.5 text-sm font-medium transition-all"
           >
             <ArrowLeft className="h-4 w-4" />
             Retour aux chambres
@@ -276,7 +276,7 @@ function RoomDetailContent() {
             {/* Book button */}
             <Link
               href={`/book?room=${room._id || room.id}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`}
-              className="bg-tp hover:bg-th text-white rounded-xl h-12 px-8 text-sm font-semibold transition-colors flex items-center justify-center gap-2 shrink-0"
+              className="bg-th hover:bg-tp text-white rounded-lg h-12 px-8 text-sm font-semibold transition-colors flex items-center justify-center gap-2 shrink-0"
             >
               Réserver maintenant
               <ArrowRight className="h-4 w-4" />

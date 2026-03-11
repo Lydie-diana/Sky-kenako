@@ -4,11 +4,11 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --tp: #5C3A21;
-  --th: #4A2E1A;
-  --tl: #FFFFFF;
-  --td: #2C1810;
-  --ta: #B91C1C;
+  --tp: #010204;
+  --th: #FF3300;
+  --tl: #FFF5F2;
+  --td: #000000;
+  --ta: #FF3300;
   --tf: "Playfair Display", serif;
 }
 

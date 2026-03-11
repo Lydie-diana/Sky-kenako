@@ -15,10 +15,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Hotel Restaurant Les Polygones | Kribi, Cameroun",
+  title: "Sky Kenako Hôtel | Kribi, Cameroun — On y revient par satisfaction",
   description:
-    "Hotel en bord de mer à Kribi, Cameroun. 21 chambres climatisées, piscine, restaurant, vue océan. Réservez votre séjour face à l'Atlantique.",
-  keywords: "hotel kribi, hotel plage cameroun, hotel les polygones, hébergement kribi, hotel bord de mer kribi",
+    "Sky Kenako Hôtel, établissement 3 étoiles à Kribi, Cameroun. 56+ chambres luxueuses, restaurant panoramique au 6e étage avec vue sur mer, salle de conférence 200 places. À 5 min des Chutes de la Lobé et 2 min des plages. Réservez votre séjour.",
+  keywords: "sky kenako, hotel kribi, hotel 3 étoiles kribi, hébergement kribi, hotel bord de mer kribi, chutes de la lobé, hotel cameroun sud, sky kenako hotel, reservation hotel kribi, séjour kribi cameroun",
 };
 
 export default function RootLayout({

@@ -250,7 +250,7 @@ export default function GalleryPage() {
           </p>
           <a
             href="/rooms"
-            className="inline-block bg-tp text-white font-semibold px-8 py-3.5 text-sm hover:bg-th transition-colors"
+            className="inline-block bg-th text-white font-semibold px-8 py-3.5 text-sm hover:bg-tp transition-colors rounded-lg"
           >
             Voir nos chambres
           </a>

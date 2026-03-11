@@ -29,22 +29,22 @@ const indicators: Indicator[] = [
   {
     label: "Hospitalité",
     percent: 95,
-    description: "Accueil chaleureux et personnalisé pour chaque client.",
+    description: "Un accueil sincère et chaleureux, à l'image de l'hospitalité camerounaise. Chaque client est reçu comme un invité de marque.",
   },
   {
     label: "Confort",
     percent: 90,
-    description: "Chambres modernes et équipements haut de gamme.",
+    description: "56+ chambres luxueuses climatisées, équipées de Smart TV avec 75 chaînes satellites et Wi-Fi gratuit illimité.",
   },
   {
     label: "Gastronomie",
     percent: 85,
-    description: "Cuisine camerounaise authentique et saveurs internationales.",
+    description: "Cuisine africaine, française et italienne servie dans notre restaurant panoramique au 6e étage avec vue sur la mer.",
   },
   {
     label: "Service Client",
     percent: 98,
-    description: "Réactivité et écoute permanente de notre équipe.",
+    description: "Une équipe disponible 24h/24, polie et attentionnée, à l'écoute de chaque besoin pour un séjour sans souci.",
   },
 ];
 
@@ -60,27 +60,27 @@ const values: ValueItem[] = [
     icon: Heart,
     label: "Hospitalité",
     description:
-      "Un accueil chaleureux et sincère, enraciné dans la tradition camerounaise. Chaque client est traité comme un membre de la famille.",
+      "Ici, l'hospitalité n'est pas un service, c'est une culture. Enracinée dans la tradition camerounaise, notre manière de vous accueillir fait de chaque séjour un moment de partage authentique.",
   },
   {
     icon: Award,
     label: "Excellence",
     description:
-      "Nous visons l'excellence dans chaque prestation, du service en chambre à la gastronomie, pour un séjour sans compromis.",
+      "De la qualité de nos draps à la fraîcheur de nos plats, nous portons une attention méticuleuse à chaque détail pour que votre confort soit irréprochable.",
   },
   {
     icon: Users,
     label: "Authenticité",
     description:
-      "Un séjour ancré dans la culture locale, entre savoir-faire traditionnel et standards internationaux de l'hôtellerie.",
+      "Vivre l'expérience Sky Kenako, c'est goûter à la cuisine locale, se laisser bercer par le rythme de Kribi et découvrir un Cameroun chaleureux et préservé.",
   },
 ];
 
 /* ── Engagements ── */
 const engagements = [
-  "Un accueil chaleureux et un service d'excellence",
-  "Des prestations de qualité et une attention aux détails",
-  "Des souvenirs inoubliables pour chaque séjour",
+  "Un accueil personnalisé dès votre arrivée, avec un service attentionné 24h/24 et une réception disponible en permanence",
+  "Un cadre soigné alliant confort moderne et proximité des plages et des chutes de la Lobé",
+  "Des expériences mémorables entre mer, gastronomie africaine et française, et détente dans un environnement sécurisé",
 ];
 
 /* ── Composant cercle de progression ── */
@@ -187,10 +187,10 @@ export default function AboutPage() {
           </span>
 
           <h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white italic leading-[1.1]"
+            className="text-3xl md:text-4xl font-bold text-white italic leading-[1.1]"
             style={{ fontFamily: templateFont }}
           >
-            Notre Histoire
+            À propos
           </h1>
 
           {/* Séparateur élégant */}
@@ -211,7 +211,7 @@ export default function AboutPage() {
         </div>
 
         {/* Bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-32" style={{ background: "linear-gradient(to top, white 0%, rgba(255,255,255,0.987) 8%, rgba(255,255,255,0.951) 16%, rgba(255,255,255,0.896) 24%, rgba(255,255,255,0.825) 32%, rgba(255,255,255,0.741) 40%, rgba(255,255,255,0.648) 48%, rgba(255,255,255,0.55) 55%, rgba(255,255,255,0.45) 62%, rgba(255,255,255,0.352) 68%, rgba(255,255,255,0.259) 74%, rgba(255,255,255,0.175) 80%, rgba(255,255,255,0.104) 86%, rgba(255,255,255,0.049) 92%, rgba(255,255,255,0.013) 96%, rgba(255,255,255,0) 100%)" }} />
       </section>
 
       {/* ============================================ */}
@@ -237,19 +237,23 @@ export default function AboutPage() {
               <div className="space-y-4 text-sm text-tp/50 leading-[1.8]">
                 <p>
                   {hotel.description ||
-                    "Entre plages dorées et forêt équatoriale, l'Hôtel Restaurant Les Polygones vous accueille dans un cadre tropical exceptionnel face à l'océan Atlantique."}
+                    "Situé à Kribi dans la région du Sud Cameroun, le Sky Kenako Hôtel se trouve à 1 km du centre-ville, sur le tronçon des chutes de la Lobé. On y revient par satisfaction."}
                 </p>
                 <p>
-                  Niché sur un éperon rocheux à Kribi, au sud du Cameroun, notre
-                  établissement vous offre une expérience unique entre confort
-                  moderne et authenticité africaine. Nos 21 chambres, dont
-                  certaines avec vue sur la mer, sont pensées pour vous garantir
-                  un séjour reposant et mémorable.
+                  Nos 56+ chambres luxueuses, toutes climatisées et équipées de
+                  Smart TV avec 75 chaînes satellites et Wi-Fi gratuit illimité,
+                  offrent un confort moderne dans un cadre exceptionnel. Profitez
+                  de notre restaurant panoramique au 6e étage avec vue sur la mer,
+                  proposant une cuisine africaine, française et italienne avec
+                  petit-déjeuner buffet, à la carte ou continental. En bord de mer
+                  et à seulement 5 minutes des célèbres Chutes de la Lobé,
+                  l&apos;hôtel est le point de départ idéal pour explorer le
+                  littoral camerounais.
                 </p>
               </div>
               <Link
                 href="/rooms"
-                className="mt-7 inline-flex items-center gap-2.5 bg-tp text-white px-7 py-3 text-sm font-semibold hover:bg-th transition-all duration-300 rounded-full"
+                className="mt-7 inline-flex items-center gap-2.5 bg-th text-white px-7 py-3 text-sm font-semibold hover:bg-tp transition-all duration-300 rounded-lg"
               >
                 Découvrir nos chambres
                 <ArrowRight className="h-4 w-4" />
@@ -283,7 +287,7 @@ export default function AboutPage() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(92,58,33,0.88) 0%, rgba(74,46,26,0.92) 50%, rgba(92,58,33,0.90) 100%)",
+                "linear-gradient(180deg, rgba(1,2,4,0.88) 0%, rgba(1,2,4,0.92) 50%, rgba(1,2,4,0.88) 100%)",
             }}
           />
         </div>
@@ -347,16 +351,17 @@ export default function AboutPage() {
                 className="text-2xl md:text-3xl italic text-tp mt-3 mb-5 leading-snug"
                 style={{ fontFamily: templateFont }}
               >
-                Inspirer Un
+                Vous Offrir
                 <br />
-                Séjour d&apos;Exception
+                le Meilleur de Kribi
               </h2>
               <div className="w-12 h-0.5 bg-tp/15 mb-5" />
               <p className="text-sm text-tp/50 leading-[1.8] mb-6">
-                Notre philosophie repose sur un engagement simple : faire de
-                chaque séjour un moment unique. De l&apos;accueil personnalisé
-                aux petites attentions quotidiennes, nous mettons tout en œuvre
-                pour dépasser vos attentes et créer des souvenirs durables.
+                Notre philosophie est simple : on y revient par satisfaction.
+                Un petit-déjeuner varié dans notre restaurant panoramique au
+                6e étage, une journée de détente entre plage et terrasse, une
+                soirée gastronomique avec vue sur la mer… Chaque moment est
+                pensé pour que votre séjour devienne un souvenir inoubliable.
               </p>
 
               <ul className="space-y-4">
@@ -422,15 +427,15 @@ export default function AboutPage() {
         <div className="container mx-auto">
           <div className="rounded-3xl px-8 md:px-16 py-14 text-center relative overflow-hidden bg-tp">
             <img
-              src="/polygone.jpg"
-              alt="Kribi"
+              src="/sky.jpg"
+              alt="Sky Kenako Hôtel"
               className="absolute inset-0 w-full h-full object-cover object-bottom"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to right, rgba(44,24,16,0.75) 0%, rgba(92,58,33,0.8) 100%)",
+                  "linear-gradient(to right, rgba(1,2,4,0.82) 0%, rgba(1,2,4,0.75) 50%, rgba(1,2,4,0.82) 100%)",
               }}
             />
             <div className="relative">
@@ -438,15 +443,15 @@ export default function AboutPage() {
                 className="text-2xl md:text-3xl italic text-white mb-4"
                 style={{ fontFamily: templateFont }}
               >
-                Venez vivre l&apos;expérience {hotel.name}
+                Vivez l&apos;expérience {hotel.name}
               </h2>
               <p className="text-white/50 text-sm md:text-base max-w-lg mx-auto mb-6 leading-relaxed">
-                Réservez votre séjour et découvrez un cadre exceptionnel
-                entre mer et forêt à Kribi.
+                Réservez votre escapade au cœur de Kribi, entre plages
+                dorées, chutes de la Lobé et gastronomie camerounaise.
               </p>
               <Link
-                href="/book"
-                className="inline-flex items-center bg-white text-tp hover:bg-white/90 rounded-full h-12 px-10 font-semibold transition-all duration-300"
+                href="/rooms"
+                className="inline-flex items-center bg-white text-tp hover:bg-white/90 rounded-lg h-12 px-10 font-semibold transition-all duration-300"
               >
                 Réserver maintenant
               </Link>

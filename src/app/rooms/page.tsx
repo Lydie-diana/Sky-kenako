@@ -251,7 +251,7 @@ function RoomsContent() {
               </div>
               <button
                 onClick={handleSearch}
-                className="bg-tp hover:bg-th text-white rounded-xl h-12 px-8 font-medium transition-colors flex items-center justify-center gap-2 shrink-0"
+                className="bg-th hover:bg-tp text-white rounded-lg h-12 px-8 font-medium transition-colors flex items-center justify-center gap-2 shrink-0"
               >
                 <Search className="h-4 w-4" />
                 Rechercher
@@ -425,14 +425,14 @@ function RoomsContent() {
                         <div className="flex gap-3 mt-auto">
                           <Link
                             href={`/book?room=${roomId}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guestsNum}`}
-                            className="flex-1 bg-tp hover:bg-th text-white rounded-xl h-11 text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                            className="flex-1 bg-th hover:bg-tp text-white rounded-lg h-11 text-sm font-medium transition-colors flex items-center justify-center gap-2"
                           >
                             Réserver
                             <ArrowRight className="h-4 w-4" />
                           </Link>
                           <Link
                             href={`/rooms/${roomId}?checkIn=${checkIn}&checkOut=${checkOut}&guests=${guestsNum}`}
-                            className="flex-1 border border-tp/15 text-tp hover:bg-tp/5 rounded-xl h-11 text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                            className="flex-1 border border-tp/15 text-tp hover:bg-tp/5 rounded-lg h-11 text-sm font-medium transition-colors flex items-center justify-center gap-2"
                           >
                             Plus de détails
                           </Link>

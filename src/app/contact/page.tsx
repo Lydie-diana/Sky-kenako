@@ -144,7 +144,7 @@ export default function ContactPage() {
 
         <div className="relative h-full flex flex-col items-center justify-center text-center px-4">
           <h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white italic leading-[1.1]"
+            className="text-3xl md:text-4xl font-bold text-white italic leading-[1.1]"
             style={{ fontFamily: templateFont }}
           >
             Contactez-nous
@@ -191,35 +191,35 @@ export default function ContactPage() {
               <div className="grid grid-cols-2 gap-4 mb-8">
                 {/* Carte Téléphone */}
                 <a
-                  href={`tel:${hotel.phone || "+237680437166"}`}
+                  href={`tel:${hotel.phone || "+237697991632"}`}
                   className="group bg-[#faf9f7] rounded-2xl p-5 border border-tp/[0.06] hover:border-tp/15 hover:shadow-lg transition-all duration-300"
                 >
                   <div className="h-11 w-11 rounded-xl bg-tp/5 group-hover:bg-tp flex items-center justify-center mb-3 transition-all duration-300">
                     <Phone className="h-5 w-5 text-tp group-hover:text-white transition-colors duration-300" />
                   </div>
                   <p className="text-sm font-semibold text-tp mb-0.5">
-                    {hotel.phone || "+237 680 43 71 66"}
+                    {hotel.phone || "+237 697 991 632"}
                   </p>
                   <p className="text-xs text-tp/40">Disponible 24h/24</p>
                 </a>
 
                 {/* Carte Email */}
                 <a
-                  href={`mailto:${hotel.email || "hotellespolygones@gmail.com"}`}
+                  href={`mailto:${hotel.email || "reservation@skykenako.com"}`}
                   className="group bg-[#faf9f7] rounded-2xl p-5 border border-tp/[0.06] hover:border-tp/15 hover:shadow-lg transition-all duration-300"
                 >
                   <div className="h-11 w-11 rounded-xl bg-tp/5 group-hover:bg-tp flex items-center justify-center mb-3 transition-all duration-300">
                     <Mail className="h-5 w-5 text-tp group-hover:text-white transition-colors duration-300" />
                   </div>
                   <p className="text-sm font-semibold text-tp mb-0.5 truncate">
-                    {hotel.email || "hotellespolygones@gmail.com"}
+                    {hotel.email || "reservation@skykenako.com"}
                   </p>
                   <p className="text-xs text-tp/40">Réponse sous 24h</p>
                 </a>
 
                 {/* Carte WhatsApp */}
                 <a
-                  href={`https://wa.me/${(hotel.whatsapp || "+237680437166").replace(/\s/g, "")}`}
+                  href={`https://wa.me/${(hotel.whatsapp || "+237697991632").replace(/\s/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group bg-[#faf9f7] rounded-2xl p-5 border border-tp/[0.06] hover:border-tp/15 hover:shadow-lg transition-all duration-300"
@@ -228,7 +228,7 @@ export default function ContactPage() {
                     <MessageCircle className="h-5 w-5 text-tp group-hover:text-white transition-colors duration-300" />
                   </div>
                   <p className="text-sm font-semibold text-tp mb-0.5">
-                    {hotel.whatsapp || "+237 680 43 71 66"}
+                    {hotel.whatsapp || "+237 697 991 632"}
                   </p>
                   <p className="text-xs text-tp/40">Réponse rapide</p>
                 </a>
@@ -242,7 +242,7 @@ export default function ContactPage() {
                     {hotel.address?.city || "Kribi"}, Cameroun
                   </p>
                   <p className="text-xs text-tp/40">
-                    {hotel.address?.street || "Nnanga Django"}
+                    {hotel.address?.street || "200m rond-point EBOME"}
                   </p>
                 </div>
               </div>
@@ -409,7 +409,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-tp text-white px-8 py-3.5 rounded-xl font-semibold text-sm hover:bg-th transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-th text-white px-8 py-3.5 rounded-lg font-semibold text-sm hover:bg-tp transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {sending ? (
                         <>

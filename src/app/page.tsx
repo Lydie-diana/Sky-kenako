@@ -12,7 +12,6 @@ import {
   ChevronRight,
   Clock,
   Shield,
-  CreditCard,
   Search,
   CalendarDays,
   Award,
@@ -121,7 +120,7 @@ export default function HomePage() {
             {/* Cover image */}
             <div className="absolute inset-0 bg-td" />
             <img
-              src={hotel.coverImage || (hotel.photos && hotel.photos.length > 0 ? hotel.photos[0].url : "/polygone.jpg")}
+              src={hotel.coverImage || (hotel.photos && hotel.photos.length > 0 ? hotel.photos[0].url : "/image-accueil.jpg")}
               alt={`${hotel.name} - Vue panoramique`}
               className="absolute inset-0 w-full h-full object-cover"
             />
@@ -164,17 +163,18 @@ export default function HomePage() {
               <div className="mt-6 flex items-center gap-3 text-white/70">
                 <MapPin className="h-5 w-5 text-white/50" />
                 <span className="text-lg font-light">
-                  {hotel.address?.city || "Limbé"}, {hotel.address?.country === "CM" ? "Cameroun" : hotel.address?.country}
+                  {hotel.address?.city || "Kribi"}, {hotel.address?.country === "CM" ? "Cameroun" : hotel.address?.country}
                 </span>
               </div>
               <p className="mt-4 text-white/60 max-w-lg text-base md:text-lg leading-relaxed font-light">
-                Votre havre de paix en bord de mer. Vivez une expérience
-                tropicale d&apos;exception entre confort moderne et charme naturel.
+                À seulement 5 minutes des chutes de la Lobé et 2 minutes des plages,
+                vivez une expérience unique entre gastronomie, confort et découverte
+                au cœur de Kribi. On y revient par satisfaction.
               </p>
             </div>
 
             {/* Bottom fade for search bar */}
-            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 h-40" style={{ background: "linear-gradient(to top, white 0%, rgba(255,255,255,0.987) 8%, rgba(255,255,255,0.951) 16%, rgba(255,255,255,0.896) 24%, rgba(255,255,255,0.825) 32%, rgba(255,255,255,0.741) 40%, rgba(255,255,255,0.648) 48%, rgba(255,255,255,0.55) 55%, rgba(255,255,255,0.45) 62%, rgba(255,255,255,0.352) 68%, rgba(255,255,255,0.259) 74%, rgba(255,255,255,0.175) 80%, rgba(255,255,255,0.104) 86%, rgba(255,255,255,0.049) 92%, rgba(255,255,255,0.013) 96%, rgba(255,255,255,0) 100%)" }} />
           </div>
 
           {/* Floating Search Widget */}
@@ -246,7 +246,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={handleSearch}
-                    className="h-11 w-11 bg-tp hover:bg-th rounded-xl flex items-center justify-center transition-all duration-300 shrink-0"
+                    className="h-11 w-11 bg-th hover:bg-tp rounded-lg flex items-center justify-center transition-all duration-300 shrink-0"
                   >
                     <Search className="h-4 w-4 text-white" />
                   </button>
@@ -270,7 +270,7 @@ export default function HomePage() {
               </h2>
               <p className="text-tp/40 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-light">
                 {hotel.description ||
-                  "21 chambres climatisées face à l'océan, entre confort moderne et charme tropical."}
+                  "56+ chambres luxueuses au cœur de Kribi, entre confort moderne et proximité des plages et des chutes de la Lobé."}
               </p>
             </div>
 
@@ -358,7 +358,7 @@ export default function HomePage() {
 
                     <Link
                       href={`/rooms/${roomType._id || roomType.id}`}
-                      className="w-full bg-tp hover:bg-th rounded-xl h-10 text-sm font-medium transition-all duration-300 text-white flex items-center justify-center"
+                      className="w-full bg-th hover:bg-tp rounded-lg h-10 text-sm font-medium transition-all duration-300 text-white flex items-center justify-center"
                     >
                       Voir la chambre
                     </Link>
@@ -370,7 +370,7 @@ export default function HomePage() {
             <div className="mt-10 text-center">
               <Link
                 href="/rooms"
-                className="inline-flex items-center rounded-full border border-tp/15 text-tp hover:bg-tp hover:text-white text-sm px-8 h-11 transition-all duration-300"
+                className="inline-flex items-center rounded-lg border border-tp/15 text-tp hover:bg-tp hover:text-white text-sm px-8 h-11 transition-all duration-300"
               >
                 Voir toutes les chambres
                 <ChevronRight className="ml-2 h-4 w-4" />
@@ -396,8 +396,8 @@ export default function HomePage() {
                   Nos services
                 </h2>
                 <p className="text-tp/40 text-sm max-w-md mx-auto">
-                  Des prestations soigneusement sélectionnées pour un séjour
-                  d&apos;exception en bord de mer.
+                  Des prestations pensées avec soin pour un séjour inoubliable
+                  au bord de l&apos;Atlantique.
                 </p>
               </div>
 
@@ -455,17 +455,17 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* Grille : 4 images alignées */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 rounded-xl overflow-hidden">
-                {hotel.photos.slice(0, 4).map((photo, i) => (
+              {/* Mosaïque : 1 grande image (col 1, 2 lignes) + 4 petites (2 par ligne) */}
+              <div className="grid grid-cols-2 md:grid-cols-3 grid-rows-2 gap-3 overflow-hidden" style={{ height: "clamp(400px, 50vw, 600px)" }}>
+                {/* Grande image — colonne 1, s'étend sur 2 lignes */}
+                {hotel.photos[0] && (
                   <Link
-                    key={photo.id || i}
                     href="/gallery"
-                    className="relative group overflow-hidden cursor-pointer aspect-[4/3]"
+                    className="relative group overflow-hidden cursor-pointer row-span-2 rounded-xl"
                   >
                     <img
-                      src={photo.url}
-                      alt={`${hotel.name} - ${i + 1}`}
+                      src={hotel.photos[0].url}
+                      alt={`${hotel.name} - 1`}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                       loading="lazy"
                     />
@@ -475,19 +475,44 @@ export default function HomePage() {
                         <ZoomIn className="h-4 w-4 text-tp" />
                       </div>
                     </div>
-                    {/* Dernière image : overlay compteur si plus de photos */}
-                    {i === Math.min(hotel.photos.length, 4) - 1 && hotel.photos.length > 4 && (
-                      <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                        <div className="text-center">
-                          <span className="text-white text-2xl font-bold">
-                            +{hotel.photos.length - 4}
-                          </span>
-                          <p className="text-white/70 text-xs mt-1">photos</p>
+                  </Link>
+                )}
+                {/* 4 petites images — colonnes 2-3, 2 par ligne */}
+                {hotel.photos.slice(1, 5).map((photo, i) => {
+                  const isLast = i === Math.min(hotel.photos.length - 2, 3);
+                  const hasMore = hotel.photos.length > 5;
+                  return (
+                    <Link
+                      key={photo.id || i}
+                      href="/gallery"
+                      className="relative group overflow-hidden cursor-pointer rounded-xl"
+                    >
+                      <img
+                        src={photo.url}
+                        alt={`${hotel.name} - ${i + 2}`}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                        <div className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg">
+                          <ZoomIn className="h-4 w-4 text-tp" />
                         </div>
                       </div>
-                    )}
-                  </Link>
-                ))}
+                      {/* Dernière image : overlay compteur si plus de photos */}
+                      {isLast && hasMore && (
+                        <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl">
+                          <div className="text-center">
+                            <span className="text-white text-2xl font-bold">
+                              +{hotel.photos.length - 5}
+                            </span>
+                            <p className="text-white/70 text-xs mt-1">photos</p>
+                          </div>
+                        </div>
+                      )}
+                    </Link>
+                  );
+                })}
               </div>
 
               <div className="text-center mt-10">
@@ -561,14 +586,14 @@ export default function HomePage() {
           <div className="container mx-auto">
             <div className="rounded-3xl px-8 md:px-16 py-14 text-center relative overflow-hidden bg-tp">
               <img
-                src="/polygone.jpg"
-                alt="Kribi"
+                src="/sky.jpg"
+                alt="Sky Kenako Hôtel"
                 className="absolute inset-0 w-full h-full object-cover object-bottom"
               />
               <div
                 className="absolute inset-0"
                 style={{
-                  background: "linear-gradient(to right, rgba(44,24,16,0.75) 0%, rgba(92,58,33,0.8) 100%)"
+                  background: "linear-gradient(to right, rgba(1,2,4,0.82) 0%, rgba(1,2,4,0.75) 50%, rgba(1,2,4,0.82) 100%)"
                 }}
               />
               <div className="relative">
@@ -579,13 +604,13 @@ export default function HomePage() {
                   className="text-2xl md:text-3xl italic text-white mb-4"
                   style={{ fontFamily: templateFont }}
                 >
-                  Offrez-vous un séjour inoubliable
+                  Offrez-vous une parenthèse de bonheur
                   <br />
                   face à l&apos;océan Atlantique
                 </h2>
                 <Link
                   href="/rooms"
-                  className="mt-4 inline-flex items-center bg-white text-tp hover:bg-white/90 rounded-full h-12 px-10 font-semibold transition-all duration-300"
+                  className="mt-4 inline-flex items-center bg-white text-tp hover:bg-white/90 rounded-lg h-12 px-10 font-semibold transition-all duration-300"
                 >
                   Réserver maintenant
                 </Link>
@@ -635,9 +660,9 @@ export default function HomePage() {
                   Quels modes de paiement acceptez-vous ?
                 </AccordionTrigger>
                 <AccordionContent className="text-tp/50 font-light leading-relaxed pb-5">
-                  Nous acceptons les paiements par carte bancaire (Mastercard,
-                  Visa, American Express), Mobile Money (MTN, Orange), PayPal,
-                  virement bancaire et espèces.
+                  Nous acceptons les paiements en espèces et par Mobile Money.
+                  Veuillez nous contacter pour plus de détails sur les modalités
+                  de paiement.
                 </AccordionContent>
               </AccordionItem>
 
@@ -663,8 +688,9 @@ export default function HomePage() {
                   Le petit-déjeuner est-il inclus ?
                 </AccordionTrigger>
                 <AccordionContent className="text-tp/50 font-light leading-relaxed pb-5">
-                  Oui, un petit-déjeuner continental est servi chaque matin de
-                  9h00 à 11h00 dans notre restaurant face à la mer.
+                  Oui, nous proposons un petit-déjeuner avec des options buffet,
+                  à la carte ou continental, servi chaque matin dans notre
+                  restaurant panoramique au 6e étage avec vue sur la mer.
                 </AccordionContent>
               </AccordionItem>
 
@@ -676,9 +702,10 @@ export default function HomePage() {
                   Les Chutes de la Lobé sont-elles proches ?
                 </AccordionTrigger>
                 <AccordionContent className="text-tp/50 font-light leading-relaxed pb-5">
-                  Oui, les célèbres Chutes de la Lobé se trouvent à seulement 5
-                  km de l&apos;hôtel. Nous pouvons organiser une excursion en
-                  pirogue pour vous y emmener.
+                  Oui, les célèbres Chutes de la Lobé, où le fleuve se jette
+                  directement dans l&apos;océan, se trouvent à seulement 5 minutes
+                  de notre hôtel. Notre équipe peut vous aider à organiser
+                  une visite guidée.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -733,7 +760,7 @@ export default function HomePage() {
 
                 <Link
                   href="/contact"
-                  className="mt-8 inline-flex items-center rounded-full border border-tp/15 text-tp hover:bg-tp hover:text-white text-sm px-6 h-11 transition-all duration-300"
+                  className="mt-8 inline-flex items-center rounded-lg border border-tp/15 text-tp hover:bg-tp hover:text-white text-sm px-6 h-11 transition-all duration-300"
                 >
                   Informations d&apos;accès
                   <ChevronRight className="ml-2 h-4 w-4" />
@@ -764,10 +791,6 @@ export default function HomePage() {
               <div className="flex items-center gap-2 text-tp/40">
                 <Shield className="h-4 w-4" />
                 <span>Réservation sécurisée</span>
-              </div>
-              <div className="flex items-center gap-2 text-tp/40">
-                <CreditCard className="h-4 w-4" />
-                <span>Mobile Money</span>
               </div>
               <div className="flex items-center gap-2 text-tp/40">
                 <Clock className="h-4 w-4" />

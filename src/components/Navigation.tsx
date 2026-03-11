@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
-  Crown,
   Menu,
   X,
   Phone,
@@ -53,17 +52,12 @@ export function Navigation({ hotel, transparent = false }: { hotel: HotelData; t
       }`}>
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className={`h-9 w-9 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
-              isTransparent ? "bg-white/20 backdrop-blur-sm" : "bg-tp"
-            }`}>
-              <Crown className="h-4 w-4 text-white" />
-            </div>
-            <span className={`font-bold text-lg tracking-tight hidden sm:inline ${
-              isTransparent ? "text-white" : "text-tp"
-            }`}>
-              {hotel.name}
-            </span>
+          <Link href="/" className="flex items-center gap-2 group">
+            <img
+              src="/logo-sky.png"
+              alt={hotel.name}
+              className="h-10 w-auto transition-all duration-300 group-hover:scale-105"
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -93,7 +87,7 @@ export function Navigation({ hotel, transparent = false }: { hotel: HotelData; t
               className={`text-sm px-5 h-9 hidden sm:flex items-center transition-all duration-300 rounded-lg font-medium ${
                 isTransparent
                   ? "bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border border-white/30"
-                  : "bg-tp hover:bg-th text-white"
+                  : "bg-th hover:bg-tp text-white"
               }`}
             >
               Réserver
@@ -138,7 +132,7 @@ export function Navigation({ hotel, transparent = false }: { hotel: HotelData; t
               <Link
                 href="/rooms"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full bg-tp hover:bg-th text-white rounded-xl h-12 font-medium flex items-center justify-center"
+                className="w-full bg-th hover:bg-tp text-white rounded-lg h-12 font-medium flex items-center justify-center"
               >
                 Réserver maintenant
               </Link>

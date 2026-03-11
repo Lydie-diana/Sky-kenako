@@ -223,7 +223,7 @@ function BookContent() {
           <p className="text-tp/40 text-lg">Chambre introuvable</p>
           <Link
             href="/rooms"
-            className="inline-flex items-center gap-2 bg-tp hover:bg-th text-white rounded-xl h-11 px-6 text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 bg-th hover:bg-tp text-white rounded-lg h-11 px-6 text-sm font-medium transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Voir les chambres
@@ -415,7 +415,7 @@ function BookContent() {
                     <button
                       onClick={() => goToStep(2)}
                       disabled={!canProceedStep1}
-                      className="w-full h-12 bg-tp hover:bg-th disabled:bg-tp/20 disabled:cursor-not-allowed text-white rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-sm hover:shadow-md disabled:shadow-none"
+                      className="w-full h-12 bg-th hover:bg-tp disabled:bg-th/20 disabled:cursor-not-allowed text-white rounded-lg font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-sm hover:shadow-md disabled:shadow-none"
                     >
                       Continuer
                       <ChevronRight className="h-4 w-4" />
@@ -542,7 +542,7 @@ function BookContent() {
                   <div className="flex gap-3">
                     <button
                       onClick={() => goToStep(1)}
-                      className="h-12 px-6 border border-tp/10 text-tp/60 hover:text-tp hover:border-tp/20 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2"
+                      className="h-12 px-6 border border-tp/10 text-tp/60 hover:text-tp hover:border-tp/20 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-2"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       Retour
@@ -550,7 +550,7 @@ function BookContent() {
                     <button
                       onClick={handleSubmit}
                       disabled={!canProceedStep2 || submitting}
-                      className="flex-1 h-12 bg-tp hover:bg-th disabled:bg-tp/20 disabled:cursor-not-allowed text-white rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-sm hover:shadow-md disabled:shadow-none"
+                      className="flex-1 h-12 bg-th hover:bg-tp disabled:bg-th/20 disabled:cursor-not-allowed text-white rounded-lg font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-sm hover:shadow-md disabled:shadow-none"
                     >
                       {submitting ? (
                         <>
@@ -832,7 +832,7 @@ function BookContent() {
                     <div className="px-6 md:px-8 pb-6 md:pb-8 flex flex-col sm:flex-row gap-3">
                       <Link
                         href="/"
-                        className="flex-1 h-12 border border-tp/10 text-tp/60 hover:text-tp hover:border-tp/20 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2"
+                        className="flex-1 h-12 border border-tp/10 text-tp/60 hover:text-tp hover:border-tp/20 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-2"
                       >
                         Retour à l&apos;accueil
                       </Link>
@@ -843,7 +843,7 @@ function BookContent() {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 h-12 bg-tp hover:bg-th text-white rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                          className="flex-1 h-12 bg-th hover:bg-tp text-white rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
                         >
                           <Phone className="h-4 w-4" />
                           Contacter l&apos;hôtel

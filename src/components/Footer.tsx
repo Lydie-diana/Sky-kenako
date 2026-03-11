@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Crown, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import type { HotelData } from "@/lib/api";
 
 const navItems = [
@@ -21,12 +21,11 @@ export function Footer({ hotel }: { hotel: HotelData }) {
           {/* Hotel Info */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-5">
-              <div className="h-9 w-9 bg-white/10 rounded-lg flex items-center justify-center">
-                <Crown className="h-4 w-4 text-white" />
-              </div>
-              <span className="font-bold text-lg tracking-tight">
-                {hotel.name}
-              </span>
+              <img
+                src="/logo-sky.png"
+                alt={hotel.name}
+                className="h-10 w-auto brightness-0 invert"
+              />
             </div>
             {hotel.description && (
               <p className="text-white/50 text-sm mb-5 line-clamp-3 leading-relaxed max-w-sm">
